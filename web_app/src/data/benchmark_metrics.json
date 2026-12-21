@@ -1,0 +1,224 @@
+{
+  "dataset_note": "Single-fault class boundaries are contiguous to avoid artificial conductance dead zones, and Class 4 (Mixed Clog + Leak) models realistic partial-to-full steady-state masking (leak clipped to [4.0, 23.0] LPM within +/-4.5 LPM around clog_frac * 100.0 cancellation).",
+  "dataset": {
+    "seed": 42,
+    "total_samples": 5000,
+    "samples_per_class": 1000,
+    "voltage_range_v": [
+      350.0,
+      455.0
+    ],
+    "lift_range_m": [
+      15.0,
+      22.0
+    ],
+    "class_names": [
+      "Healthy / Power Drift",
+      "Early Clog (6-14%)",
+      "Severe Clog (15-35%)",
+      "Lateral Leak",
+      "Mixed Clog + Leak"
+    ],
+    "feature_names": [
+      "dK_pct",
+      "pressure_ripple_bar",
+      "tau_decay_s",
+      "startup_surge_ratio",
+      "P_bar",
+      "Q_lpm"
+    ]
+  },
+  "cv_folds": 5,
+  "models": {
+    "raw_rf": {
+      "description": "RandomForestClassifier(n_estimators=150) on [P_bar, Q_lpm] only",
+      "features": [
+        "P_bar",
+        "Q_lpm"
+      ],
+      "cv_accuracy": 0.7424,
+      "cv_accuracy_std": 0.010874,
+      "macro_f1": 0.741773,
+      "per_class_f1": {
+        "Healthy / Power Drift": 0.588686,
+        "Early Clog (6-14%)": 0.838773,
+        "Severe Clog (15-35%)": 0.963261,
+        "Lateral Leak": 0.875315,
+        "Mixed Clog + Leak": 0.442827
+      },
+      "per_class_f1_by_index": [
+        0.588686,
+        0.838773,
+        0.963261,
+        0.875315,
+        0.442827
+      ]
+    },
+    "physics_rf": {
+      "description": "RandomForestClassifier(n_estimators=150) on all 6 hydraulic signature features",
+      "features": [
+        "dK_pct",
+        "pressure_ripple_bar",
+        "tau_decay_s",
+        "startup_surge_ratio",
+        "P_bar",
+        "Q_lpm"
+      ],
+      "cv_accuracy": 0.9724,
+      "cv_accuracy_std": 0.0048,
+      "macro_f1": 0.972403,
+      "per_class_f1": {
+        "Healthy / Power Drift": 0.954165,
+        "Early Clog (6-14%)": 0.939929,
+        "Severe Clog (15-35%)": 0.981928,
+        "Lateral Leak": 0.991,
+        "Mixed Clog + Leak": 0.994995
+      },
+      "per_class_f1_by_index": [
+        0.954165,
+        0.939929,
+        0.981928,
+        0.991,
+        0.994995
+      ]
+    },
+    "tinyml_mlp": {
+      "description": "StandardScaler + MLPClassifier(hidden_layer_sizes=(32, 16), relu)",
+      "features": [
+        "dK_pct",
+        "pressure_ripple_bar",
+        "tau_decay_s",
+        "startup_surge_ratio",
+        "P_bar",
+        "Q_lpm"
+      ],
+      "cv_accuracy": 0.974,
+      "cv_accuracy_std": 0.003286,
+      "macro_f1": 0.974016,
+      "per_class_f1": {
+        "Healthy / Power Drift": 0.956952,
+        "Early Clog (6-14%)": 0.942714,
+        "Severe Clog (15-35%)": 0.982421,
+        "Lateral Leak": 0.991992,
+        "Mixed Clog + Leak": 0.996
+      },
+      "per_class_f1_by_index": [
+        0.956952,
+        0.942714,
+        0.982421,
+        0.991992,
+        0.996
+      ]
+    }
+  },
+  "physics_rf_feature_importances": {
+    "dK_pct": 0.365744,
+    "pressure_ripple_bar": 0.179976,
+    "tau_decay_s": 0.239071,
+    "startup_surge_ratio": 0.183071,
+    "P_bar": 0.013534,
+    "Q_lpm": 0.018604
+  },
+  "tinyml_footprint": {
+    "param_count": 837,
+    "float32_bytes": 3348,
+    "float32_kb": 3.35
+  },
+  "korteweg_moens_speeds": {
+    "DN50_steel": {
+      "wave_speed_m_s": 1359.78,
+      "round_trip_ms_60m": 88.25,
+      "E_gpa": 200.0,
+      "d_inner_mm": 53.0,
+      "wall_mm": 3.5
+    },
+    "PVC_63mm": {
+      "wave_speed_m_s": 383.53,
+      "round_trip_ms_60m": 312.89,
+      "E_gpa": 3.0,
+      "d_inner_mm": 57.0,
+      "wall_mm": 3.0
+    },
+    "LDPE_16mm": {
+      "wave_speed_m_s": 147.77,
+      "round_trip_ms_60m": 812.09,
+      "E_gpa": 0.25,
+      "d_inner_mm": 13.6,
+      "wall_mm": 1.2
+    }
+  },
+  "pc_gating_benchmark": {
+    "trials_per_level": 1000,
+    "voltage_range_v": [
+      340.0,
+      455.0
+    ],
+    "lift_range_m": [
+      15.0,
+      22.0
+    ],
+    "target_fpr": 0.05,
+    "clog_levels_pct": [
+      0,
+      2,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+    ],
+    "thresholds_dK_pct": {
+      "npc": -2.185,
+      "gated_pc": -2.0448,
+      "ungated_pc": -27.7989
+    },
+    "recall": {
+      "npc": [
+        0.05,
+        0.458,
+        0.912,
+        0.987,
+        0.997,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gated_pc": [
+        0.0516,
+        0.5019,
+        0.9609,
+        0.9966,
+        0.9983,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ungated_pc": [
+        0.05,
+        0.051,
+        0.059,
+        0.065,
+        0.057,
+        0.097,
+        0.067,
+        0.092
+      ]
+    },
+    "gated_pc_active_fraction": [
+      0.504,
+      0.536,
+      0.537,
+      0.591,
+      0.583,
+      0.567,
+      0.593,
+      0.62
+    ],
+    "recall_at_6pct": {
+      "npc": 0.997,
+      "gated_pc": 0.9983,
+      "ungated_pc": 0.057
+    }
+  }
+}

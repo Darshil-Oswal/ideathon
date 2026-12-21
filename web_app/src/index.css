@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0B1117;
+  --color-surface: #111923;
+  --color-surface-elevated: #16202E;
+  --color-border-slate: #1F2D3D;
+  --color-cyan-accent: #06B6D4;
+  --color-emerald-accent: #10B981;
+  --color-amber-accent: #F59E0B;
+  --color-red-accent: #EF4444;
+
+  --font-sans: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-devanagari: "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  background-color: #0B1117;
+  color: #E2E8F0;
+  font-family: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #0B1117;
+  background-image:
+    radial-gradient(ellipse at top, #132030 0%, #0B1117 65%),
+    radial-gradient(ellipse 55% 40% at 88% 95%, rgba(16, 185, 129, 0.045), transparent 62%);
+}
+
+/* Reusable polished dark-slate card surface with crisp top specular highlight */
+.panel-card {
+  background: linear-gradient(180deg, #141E2B 0%, #0F1722 100%);
+  border: 1px solid #1F2F42;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.kpi-glow-cyan {
+  box-shadow:
+    inset 0 1px 0 rgba(103, 232, 249, 0.14),
+    0 0 22px rgba(6, 182, 212, 0.1);
+}
+
+.kpi-glow-emerald {
+  box-shadow:
+    inset 0 1px 0 rgba(110, 231, 183, 0.14),
+    0 0 22px rgba(16, 185, 129, 0.1);
+}
+
+.kpi-glow-amber {
+  box-shadow:
+    inset 0 1px 0 rgba(252, 211, 77, 0.14),
+    0 0 22px rgba(245, 158, 11, 0.1);
+}
+
+@keyframes hotspotRing {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.75);
+    opacity: 0;
+  }
+}
+
+.hotspot-pulse::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  border: 2px solid #22D3EE;
+  pointer-events: none;
+  animation: hotspotRing 1.9s ease-out infinite;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-devanagari {
+  font-family: "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
+}
+
+/* Custom slim range sliders matching the dark obsidian slate system */
+input[type="range"].hyd-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: #1B2736;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].hyd-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--slider-thumb, #06B6D4);
+  border: 2px solid #0B1117;
+  box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.25);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+input[type="range"].hyd-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.22);
+}
+
+input[type="range"].hyd-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--slider-thumb, #06B6D4);
+  border: 2px solid #0B1117;
+  box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.25);
+  transition: transform 120ms ease;
+}
+
+/* SVG hydraulic flow & drip animations */
+@keyframes pipeFlowDash {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pipeFlowDashReverse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 36;
+  }
+}
+
+@keyframes dripFall {
+  0% {
+    transform: translateY(0px);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  82% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(15px);
+    opacity: 0;
+  }
+}
+
+@keyframes leakSpray {
+  0% {
+    transform: scale(0.75) translate(0, 0);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.35) translate(5px, -8px);
+    opacity: 0;
+  }
+}
+
+@keyframes signalPulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+@keyframes ledBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.flow-dash {
+  stroke-dasharray: 5 13;
+  animation: pipeFlowDash var(--flow-dur, 1.4s) linear infinite;
+}
+
+.flow-dash-slow {
+  stroke-dasharray: 4 14;
+  animation: pipeFlowDash var(--flow-dur, 2.2s) linear infinite;
+}
+
+.drip-anim {
+  animation: dripFall var(--drip-dur, 1.6s) ease-in infinite;
+}
+
+.leak-jet-anim {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: leakSpray 0.9s ease-out infinite;
+}
+
+.signal-arc-anim {
+  transform-box: fill-box;
+  transform-origin: bottom left;
+  animation: signalPulse 2.4s ease-out infinite;
+}
+
+.led-pulse {
+  animation: ledBlink 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-dash,
+  .flow-dash-slow,
+  .drip-anim,
+  .leak-jet-anim,
+  .signal-arc-anim,
+  .led-pulse {
+    animation: none;
+  }
+}
